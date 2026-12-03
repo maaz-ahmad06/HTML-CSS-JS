@@ -1,96 +1,334 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
-.container{
+
+.container {
     width: 100%;
-    height: 100vh;
-    background: #141a34;
+    min-height: 100vh;
+    padding: 64px 20px 36px;
+    background: radial-gradient(circle at top left, #1b2454 0%, #0d1229 55%, #070a18 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.useful-links{
-    position: absolute;
-    top: 5%;
-    right: 5%;
-
-}
-.useful-links a{
-    display: block;
-    color: #fff;
-    text-decoration: none;
-}
-
-.container form{
-    width: 90%;
-    max-width: 500px;
-    padding: 50px 30px 20px;
-    background: #fff;
-    border-radius: 4px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
     position: relative;
+    overflow: hidden;
 }
-.fa-paper-plane{
+
+/* Ambient glowing orbs behind the glass card */
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.65;
+    pointer-events: none;
+    animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+    width: 340px;
+    height: 340px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    top: 8%;
+    left: 14%;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    bottom: 8%;
+    right: 14%;
+    animation-delay: -4s;
+}
+
+.orb-3 {
+    width: 220px;
+    height: 220px;
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    top: 52%;
+    left: 55%;
+    opacity: 0.4;
+    animation-delay: -8s;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(24px, -28px) scale(1.08);
+    }
+}
+
+/* Frosted glass card */
+.container form {
+    width: 100%;
+    max-width: 480px;
+    padding: 52px 34px 30px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating glass badge */
+.form-badge {
     position: absolute;
     top: 0;
     left: 50%;
-    transform: translate(-50%,-50%);
-    background: #fff;
-    font-size: 26px;
-    padding: 20px;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-}
-
-.input-group{
-    width: 100%;
     display: flex;
     align-items: center;
-    margin: 10px 0;
-    position: relative;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(6, 182, 212, 0.85));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.38);
+    box-shadow:
+        0 12px 28px rgba(99, 102, 241, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    color: #fff;
+    font-size: 24px;
 }
-.input-group label{
-    flex-basis: 28%;
+
+.form-header {
+    text-align: center;
+    margin-bottom: 24px;
 }
-.input-group input, .input-group textarea{
-    flex-basis: 68%;
+
+.form-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+}
+
+.form-header p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* Input groups */
+.input-group {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.textarea-wrapper {
+    align-items: flex-start;
+    padding-top: 12px;
+    padding-bottom: 10px;
+}
+
+.input-wrapper .field-icon {
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 15px;
+    flex-shrink: 0;
+    transition: color 0.25s ease;
+}
+
+.textarea-wrapper .field-icon {
+    margin-top: 3px;
+}
+
+.input-wrapper:focus-within {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(129, 140, 248, 0.85);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.24);
+}
+
+.input-wrapper:focus-within .field-icon {
+    color: #a5b4fc;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
     background: transparent;
     border: 0;
     outline: 0;
-    padding: 10px 0;
-    border-bottom: 1px solid #999;
-    color: #333;
-    font-size: 16px;
-}
-::placeholder{
-    font-size: 14px;
+    padding: 12px 0;
+    color: #ffffff;
+    font-size: 14.5px;
+    resize: none;
 }
 
-form button{
-    background: #141a34;
-    color: #fff;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    padding: 10px 40px;
-    outline: 0;
-    cursor: pointer;
+.input-group textarea {
+    padding: 0;
+    line-height: 1.5;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 13.5px;
+}
+
+/* Autofill styling for dark glass */
+.input-group input:-webkit-autofill,
+.input-group input:-webkit-autofill:hover,
+.input-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    min-width: 18px;
+}
+
+.input-group.valid .input-wrapper {
+    border-color: rgba(52, 211, 153, 0.7);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.input-group.valid .status-icon {
+    color: #34d399;
+}
+
+.input-group.invalid .input-wrapper {
+    border-color: rgba(251, 113, 133, 0.78);
+    background: rgba(244, 63, 94, 0.08);
+}
+
+.input-group.invalid .status-icon {
+    color: #fb7185;
+}
+
+.error-msg {
     display: block;
-    margin: 30px auto 10px;
+    min-height: 18px;
+    margin-top: 5px;
+    padding-left: 2px;
+    font-size: 12px;
+    color: #fda4af;
+    letter-spacing: 0.01em;
 }
-.input-group span{
-    position: absolute;
-    bottom: 12px;
-    right: 17px;
+
+/* Submit button */
+form button {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 13px 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(6, 182, 212, 0.88));
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow:
+        0 10px 25px rgba(99, 102, 241, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+form button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+        0 14px 30px rgba(99, 102, 241, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+form button i {
     font-size: 14px;
-    color: red;
+    transition: transform 0.2s ease;
 }
-#submit-error{
-    color: red;
+
+form button:hover i {
+    transform: translateX(3px);
 }
-.input-group span *{
-    color: seagreen !important;
+
+#submit-error {
+    display: none;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: center;
+    color: #fecdd3;
+    background: rgba(244, 63, 94, 0.16);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+#submit-error.success {
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.38);
+}
+
+@media (max-width: 480px) {
+    .container form {
+        padding: 48px 22px 24px;
+        border-radius: 20px;
+    }
+
+    .form-header h1 {
+        font-size: 21px;
+    }
+}
+
+
+#submit-error.success {
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.38);
+}
+
+@media (max-width: 480px) {
+    .container form {
+        padding: 48px 22px 24px;
+        border-radius: 20px;
+    }
+
+    .form-header h1 {
+        font-size: 21px;
+    }
 }

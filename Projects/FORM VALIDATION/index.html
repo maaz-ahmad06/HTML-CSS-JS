@@ -1,47 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Validation</title>
+    <title>Contact Us — Form Validation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/6c105f365c.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="container">
-    <form>
-      <i class="fas fa-paper-plane"></i>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <div class="bg-orb orb-3" aria-hidden="true"></div>
 
-      <div class="input-group">
-        <label>Full Name</label>
-        <input type="text" placeholder="Enter your name" id="contact-name" onkeyup="validateName()">
-        <span id="name-error"></span>
+    <form id="contact-form" novalidate>
+      <div class="form-badge" aria-hidden="true">
+        <i class="fas fa-paper-plane"></i>
       </div>
 
-      <div class="input-group">
-        <label>Phone No.</label>
-        <input type="tel" placeholder="123 456 7890" id="contact-phone" onkeyup="validatePhone()">
-        <span id="phone-error"></span>
+      <div class="form-header">
+        <h1>Get in Touch</h1>
+        <p>Fill out the form below and we'll get back to you soon.</p>
       </div>
 
-      <div class="input-group">
-        <label>Email Id</label>
-        <input type="email" placeholder="Enter Email" id="contact-email" onkeyup="validateEmail()">
-        <span id="email-error"></span>
-      </div>   
-
-      <div class="input-group">
-        <label>Your Message</label>
-        <textarea rows="5" placeholder="Enter your message" id="contact-message" onkeyup="validateMessage()"></textarea>
-        <span id="message-error"></span>
+      <div class="input-group" id="name-group">
+        <label for="contact-name">Full Name</label>
+        <div class="input-wrapper">
+          <i class="fa-regular fa-user field-icon" aria-hidden="true"></i>
+          <input type="text" placeholder="John Doe" id="contact-name" autocomplete="name" onkeyup="validateName()" onblur="validateName()">
+          <span class="status-icon" id="name-status" aria-hidden="true"></span>
+        </div>
+        <span class="error-msg" id="name-error" role="alert"></span>
       </div>
 
-    <button onclick="return validateForm()">Submit</button>
-    <span id="submit-error"></span>
-   
-  </form>
-  
+      <div class="input-group" id="phone-group">
+        <label for="contact-phone">Phone No.</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-phone field-icon" aria-hidden="true"></i>
+          <input type="tel" placeholder="123 456 7890" id="contact-phone" autocomplete="tel" onkeyup="validatePhone()" onblur="validatePhone()">
+          <span class="status-icon" id="phone-status" aria-hidden="true"></span>
+        </div>
+        <span class="error-msg" id="phone-error" role="alert"></span>
+      </div>
+
+      <div class="input-group" id="email-group">
+        <label for="contact-email">Email Address</label>
+        <div class="input-wrapper">
+          <i class="fa-regular fa-envelope field-icon" aria-hidden="true"></i>
+          <input type="email" placeholder="you@example.com" id="contact-email" autocomplete="email" onkeyup="validateEmail()" onblur="validateEmail()">
+          <span class="status-icon" id="email-status" aria-hidden="true"></span>
+        </div>
+        <span class="error-msg" id="email-error" role="alert"></span>
+      </div>
+
+      <div class="input-group" id="message-group">
+        <label for="contact-message">Your Message</label>
+        <div class="input-wrapper textarea-wrapper">
+          <i class="fa-regular fa-comment-dots field-icon" aria-hidden="true"></i>
+          <textarea rows="4" placeholder="Write at least 30 characters..." id="contact-message" onkeyup="validateMessage()" onblur="validateMessage()"></textarea>
+          <span class="status-icon" id="message-status" aria-hidden="true"></span>
+        </div>
+        <span class="error-msg" id="message-error" role="alert"></span>
+      </div>
+
+      <button type="submit" onclick="return validateForm()">
+        <span>Send Message</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
+      <span id="submit-error" role="status"></span>
+    </form>
   </div>
-   
+
   <script src="script.js"></script>
 </body>
 </html>
